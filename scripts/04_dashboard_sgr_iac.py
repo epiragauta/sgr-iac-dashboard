@@ -46,28 +46,51 @@ GEOJSON_DEPTOS = GEO_DIR / "departamentos_sgr.geojson"
 GEOJSON_MUNICIPIOS = GEO_DIR / "municipios_sgr.geojson"
 
 # ============================================================================
-# CARGAR DATOS
+# CARGAR DATOS - OPTIMIZADO PARA INICIO RÁPIDO
 # ============================================================================
 
-print(">> Cargando datos para dashboard...")
+print(">> Cargando datos esenciales para dashboard...")
 
-df_enriquecido = pd.read_csv(DF_ENRIQUECIDO, dtype={'Cod_Entidad_Norm': str, 'Cod_Depto_Norm': str})
-df_departamental = pd.read_csv(DF_DEPARTAMENTAL, dtype={'Cod_Depto_Norm': str})
-df_regional = pd.read_csv(DF_REGIONAL)
-df_fondos_stats = pd.read_csv(DF_FONDOS_STATS)
+# Cargar solo CSVs al inicio (rápido)
+try:
+    df_enriquecido = pd.read_csv(DF_ENRIQUECIDO, dtype={'Cod_Entidad_Norm': str, 'Cod_Depto_Norm': str})
+    df_departamental = pd.read_csv(DF_DEPARTAMENTAL, dtype={'Cod_Depto_Norm': str})
+    df_regional = pd.read_csv(DF_REGIONAL)
+    df_fondos_stats = pd.read_csv(DF_FONDOS_STATS)
 
-# Cargar GeoJSON
-with open(GEOJSON_DEPTOS, 'r', encoding='utf-8') as f:
-    geojson_deptos = json.load(f)
+    # Preparar códigos de 2 dígitos para departamentos
+    df_departamental['Cod_2dig'] = df_departamental['Cod_Depto_Norm'].astype(str).str.zfill(5).str[:2]
 
-with open(GEOJSON_MUNICIPIOS, 'r', encoding='utf-8') as f:
-    geojson_municipios = json.load(f)
+    print("   [OK] CSVs cargados")
+except Exception as e:
+    print(f"   [ERROR] No se pudieron cargar CSVs: {e}")
+    raise
 
-# Preparar códigos de 2 dígitos para departamentos
-# Normalizar a 5 dígitos con ceros a la izquierda antes de extraer los 2 primeros
-df_departamental['Cod_2dig'] = df_departamental['Cod_Depto_Norm'].astype(str).str.zfill(5).str[:2]
+# Variables globales para GeoJSON (carga lazy)
+geojson_deptos = None
+geojson_municipios = None
 
-print("   [OK] Datos cargados")
+def cargar_geojson_deptos():
+    """Carga GeoJSON de departamentos bajo demanda"""
+    global geojson_deptos
+    if geojson_deptos is None:
+        print("   [*] Cargando GeoJSON departamentos...")
+        with open(GEOJSON_DEPTOS, 'r', encoding='utf-8') as f:
+            geojson_deptos = json.load(f)
+        print("   [OK] GeoJSON departamentos cargado")
+    return geojson_deptos
+
+def cargar_geojson_municipios():
+    """Carga GeoJSON de municipios bajo demanda (24 MB - lento)"""
+    global geojson_municipios
+    if geojson_municipios is None:
+        print("   [*] Cargando GeoJSON municipios (24 MB)...")
+        with open(GEOJSON_MUNICIPIOS, 'r', encoding='utf-8') as f:
+            geojson_municipios = json.load(f)
+        print("   [OK] GeoJSON municipios cargado")
+    return geojson_municipios
+
+print("   [OK] Dashboard listo para iniciar")
 
 # ============================================================================
 # FUNCIONES AUXILIARES
@@ -600,13 +623,13 @@ def actualizar_mapa(nivel, categoria, escala):
 
     if nivel == 'departamental':
         df = df_departamental.copy()
-        geojson = geojson_deptos
+        geojson = cargar_geojson_deptos()  # Carga lazy
         locations = df['Cod_2dig']
         featureidkey = "properties.dpto_ccdgo"
         titulo_nivel = "Departamental"
     else:  # municipal
         df = df_enriquecido[df_enriquecido['Tipo_Entidad'].isin(['Municipio', 'Distrito Capital'])].copy()
-        geojson = geojson_municipios
+        geojson = cargar_geojson_municipios()  # Carga lazy (24 MB)
         locations = df['Cod_Entidad_Norm']
         featureidkey = "properties.Cod_Entidad_Norm"
         titulo_nivel = "Municipal"
