@@ -1,0 +1,24 @@
+# fly.toml app configuration file
+# Documentación: https://fly.io/docs/reference/configuration/
+
+app = "sgr-iac-dashboard"
+primary_region = "iad"
+
+[build]
+
+[http_service]
+  internal_port = 8050
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
+
+[env]
+  PYTHONUNBUFFERED = "1"
+  DASH_DEBUG = "False"

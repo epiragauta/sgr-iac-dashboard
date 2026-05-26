@@ -1070,10 +1070,18 @@ def crear_concentracion_top(_):
 # ============================================================================
 
 if __name__ == '__main__':
+    import os
+
+    # Configuración para producción o desarrollo
+    debug_mode = os.getenv('DASH_DEBUG', 'True').lower() == 'true'
+    host = os.getenv('DASH_HOST', '0.0.0.0')  # 0.0.0.0 para Fly.io
+    port = int(os.getenv('PORT', 8050))  # Fly.io usa PORT por defecto
+
     print("\n" + "="*80)
     print("DASHBOARD SGR-IAC - INICIANDO")
     print("="*80)
-    print("\n[*] Dashboard disponible en: http://127.0.0.1:8050")
+    print(f"\n[*] Modo: {'DESARROLLO' if debug_mode else 'PRODUCCIÓN'}")
+    print(f"[*] Dashboard disponible en: http://{host}:{port}")
     print("[*] Presiona Ctrl+C para detener el servidor\n")
 
-    app.run(debug=True, host='127.0.0.1', port=8050)
+    app.run_server(debug=debug_mode, host=host, port=port)
