@@ -1,0 +1,616 @@
+REPORTE DE ANÁLISIS EXPLORATORIO DE DATOS
+Sistema General de Regalías - Instrucciones de Abono a Cuenta (IAC)
+Fecha de generación: 2026-05-23 16:31:48
+Archivo analizado: C:\ws\dnp\ws\data\iac\IAC Detalle por Fondos.xlsx
+
+================================================================================
+1. ESTRUCTURA BÁSICA - IAC Fondos
+================================================================================
+Dimensiones: 1,195 filas × 29 columnas
+Memoria utilizada: 0.75 MB
+
+--------------------------------------------------------------------------------
+1.1 Columnas y Tipos de Datos
+--------------------------------------------------------------------------------
+  • Cod. Depto
+      - Tipo: object
+      - No nulos: 1,195 (100.0%)
+  • Departamento
+      - Tipo: object
+      - No nulos: 1,195 (100.0%)
+  • Cod. Entidad
+      - Tipo: object
+      - No nulos: 1,195 (100.0%)
+  • Entidad
+      - Tipo: object
+      - No nulos: 1,195 (100.0%)
+  • Asignaciones Directas (20% del SGR)
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Asignaciones Directas (20% del SGR) - No Aforados
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Asignaciones directas anticipadas (5% del SGR)
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Asignaciones Directas Anticipadas (5% del SGR) - No Aforados
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • A. Local municipios
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Asignación para la Inversión Local - Ambiente y Desarrollo Sostenible
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Pueblos y Comunidades Indígenas
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Pueblos y Comunidades Indígenas - Ambiente y Desarrollo Sostenible
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Comunidades NARP
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Comunidades NARP - Ambiente y Desarrollo Sostenible
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Pueblo Rrom o Gitano
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Pueblo Rrom o Gitano - Ambiente y Desarrollo Sostenible
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Asignación para la Inversión Regional - Departamentos
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Asignación para la Inversión Regional - Regiones
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • A. Ambiental
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • A. Ciencia
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • A. Ciencia ambiente
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Asignación Paz
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Cormagdalena
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Fondo de Ahorro y Estabilización (FAE)
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Fondo Nacional de Pensiones de las Entidades Territoriales (FONPET)
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Funcionamiento, operatividad y administración del sistema y evaluación y monitoreo del licenciamiento ambiental a los proyectos de exploración y explotación
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Fiscalización
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Sistema de Seguimiento,  Evaluación y Control (SSEC)
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Total
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+
+--------------------------------------------------------------------------------
+1.2 Primeras 5 filas (muestra)
+--------------------------------------------------------------------------------
+  Cod. Depto  ...         Total
+0      01000  ...  7.224551e+10
+1      05000  ...  1.515072e+10
+2      05000  ...  8.537481e+08
+3      05000  ...  1.145348e+08
+4      05000  ...  4.323659e+07
+
+[5 rows x 29 columns]
+
+================================================================================
+2. ANÁLISIS TERRITORIAL
+================================================================================
+
+--------------------------------------------------------------------------------
+2.1 Códigos de Departamento
+--------------------------------------------------------------------------------
+Departamentos únicos: 45
+
+Departamentos en los datos:
+  05000 - Antioquia                                                                                            ( 126 registros)
+  15000 - Boyacá                                                                                               ( 124 registros)
+  25000 - Cundinamarca                                                                                         ( 117 registros)
+  68000 - Santander                                                                                            (  88 registros)
+  52000 - Nariño                                                                                               (  65 registros)
+  73000 - Tolima                                                                                               (  48 registros)
+  13000 - Bolívar                                                                                              (  47 registros)
+  76000 - Valle Del Cauca                                                                                      (  43 registros)
+  19000 - Cauca                                                                                                (  43 registros)
+  54000 - Norte De Santander                                                                                   (  41 registros)
+  41000 - Huila                                                                                                (  38 registros)
+  27000 - Chocó                                                                                                (  32 registros)
+  23000 - Córdoba                                                                                              (  31 registros)
+  47000 - Magdalena                                                                                            (  31 registros)
+  50000 - Meta                                                                                                 (  30 registros)
+  FU000 - Funcionamiento SGR                                                                                   (  29 registros)
+  17000 - Caldas                                                                                               (  28 registros)
+  70000 - Sucre                                                                                                (  27 registros)
+  20000 - Cesar                                                                                                (  26 registros)
+  08000 - Atlántico                                                                                            (  24 registros)
+  85000 - Casanare                                                                                             (  20 registros)
+  18000 - Caquetá                                                                                              (  17 registros)
+  44000 - La Guajira                                                                                           (  16 registros)
+  66000 - Risaralda                                                                                            (  15 registros)
+  86000 - Putumayo                                                                                             (  14 registros)
+  63000 - Quindío                                                                                              (  13 registros)
+  81000 - Arauca                                                                                               (   8 registros)
+  RE000 - Regiones                                                                                             (   6 registros)
+  C0000 - Corporaciones Autónomas                                                                              (   6 registros)
+  95000 - Guaviare                                                                                             (   5 registros)
+  99000 - Vichada                                                                                              (   5 registros)
+  97000 - Vaupés                                                                                               (   4 registros)
+  FI000 - Fiscalizacion, Yacimientos y Cartografía                                                             (   4 registros)
+  SE000 - Asignaciones                                                                                         (   3 registros)
+  CI000 - Comunidades Étnicas                                                                                  (   3 registros)
+  MO000 - Sistema de Seguimiento, Evaluación y Control (SSEC)                                                  (   3 registros)
+  94000 - Guainía                                                                                              (   3 registros)
+  91000 - Amazonas                                                                                             (   3 registros)
+  88000 - Archipiélago de San Andrés                                                                           (   2 registros)
+  90001 - Gobernación Indeterminada - Gibraltar                                                                (   2 registros)
+  11001 - BOGOTÁ D.C.                                                                                          (   1 registros)
+  01000 - Asignaciones Paz                                                                                     (   1 registros)
+  90000 - Gobernacion Indeterminada                                                                            (   1 registros)
+  BO000 - Otros                                                                                                (   1 registros)
+  F0000 - Otros por Distribuir                                                                                 (   1 registros)
+
+--------------------------------------------------------------------------------
+2.2 Códigos de Entidad
+--------------------------------------------------------------------------------
+Entidades únicas: 1,195
+
+Clasificación por tipo de código:
+  • Departamentos (códigos *000): 34 registros
+  • Municipios (códigos numéricos): 1,106 registros
+  • Entidades especiales (no numéricos): 56 registros
+
+  Ejemplos de entidades especiales:
+    - BO002: Municipios Rio Magdalena y Canal del Dique                                                          
+    - C0001: Corporación CVS                                                                                     
+    - C0003: Corponor                                                                                            
+    - C0004: Corpoamazonía                                                                                       
+    - C0005: Corpoboyacá                                                                                         
+    - C0006: Corpocesar                                                                                          
+    - C0007: Corpoguajira                                                                                        
+    - CI001: Comunidades Indígenas                                                                               
+    - CI002: Comunidades NARP                                                                                    
+    - CI003: Comunidades Rrom                                                                                    
+
+================================================================================
+3. ANÁLISIS DE FONDOS
+================================================================================
+Número de fondos identificados: 25
+Columna de total: True
+
+--------------------------------------------------------------------------------
+3.1 Estadísticas por Fondo
+--------------------------------------------------------------------------------
+
+📊 Asignación para la Inversión Regional - Departamentos
+     Categoría: Inversión
+     Total: $210,544.07 MMM COP
+     Entidades beneficiadas: 33
+     Promedio por entidad: $176.19 M COP
+     Mediana: $0 COP
+     Rango: $0 - $11,467,792,625 COP
+
+📊 Asignaciones Directas (20% del SGR)
+     Categoría: Inversión
+     Total: $183,295.33 MMM COP
+     Entidades beneficiadas: 391
+     Promedio por entidad: $153.39 M COP
+     Mediana: $0 COP
+     Rango: $0 - $38,332,322,409 COP
+
+📊 Asignación para la Inversión Regional - Regiones
+     Categoría: Inversión
+     Total: $140,362.71 MMM COP
+     Entidades beneficiadas: 6
+     Promedio por entidad: $117.46 M COP
+     Mediana: $0 COP
+     Rango: $0 - $45,051,438,032 COP
+
+📊 A. Local municipios
+     Categoría: Inversión
+     Total: $113,418.58 MMM COP
+     Entidades beneficiadas: 1,037
+     Promedio por entidad: $94.91 M COP
+     Mediana: $75,732,994 COP
+     Rango: $0 - $677,475,930 COP
+
+📊 A. Ciencia
+     Categoría: Inversión
+     Total: $82,566.30 MMM COP
+     Entidades beneficiadas: 1
+     Promedio por entidad: $69.09 M COP
+     Mediana: $0 COP
+     Rango: $0 - $82,566,300,891 COP
+
+📊 Asignación Paz
+     Categoría: Inversión
+     Total: $72,245.51 MMM COP
+     Entidades beneficiadas: 1
+     Promedio por entidad: $60.46 M COP
+     Mediana: $0 COP
+     Rango: $0 - $72,245,513,280 COP
+
+📊 Asignaciones directas anticipadas (5% del SGR)
+     Categoría: Inversión
+     Total: $43,392.76 MMM COP
+     Entidades beneficiadas: 325
+     Promedio por entidad: $36.31 M COP
+     Mediana: $0 COP
+     Rango: $0 - $7,739,898,451 COP
+
+📊 Fondo de Ahorro y Estabilización (FAE)
+     Categoría: Ahorro
+     Total: $23,221.77 MMM COP
+     Entidades beneficiadas: 33
+     Promedio por entidad: $19.43 M COP
+     Mediana: $0 COP
+     Rango: $0 - $2,366,865,874 COP
+
+📊 Fondo Nacional de Pensiones de las Entidades Territoriales (FONPET)
+     Categoría: Ahorro
+     Total: $23,221.77 MMM COP
+     Entidades beneficiadas: 1,022
+     Promedio por entidad: $19.43 M COP
+     Mediana: $2,523,869 COP
+     Rango: $0 - $2,993,156,992 COP
+
+📊 Asignaciones Directas (20% del SGR) - No Aforados
+     Categoría: Inversión
+     Total: $23,120.42 MMM COP
+     Entidades beneficiadas: 161
+     Promedio por entidad: $19.35 M COP
+     Mediana: $0 COP
+     Rango: $0 - $3,550,337,111 COP
+
+📊 A. Ciencia ambiente
+     Categoría: Inversión
+     Total: $20,641.58 MMM COP
+     Entidades beneficiadas: 1
+     Promedio por entidad: $17.27 M COP
+     Mediana: $0 COP
+     Rango: $0 - $20,641,575,223 COP
+
+📊 Asignación para la Inversión Local - Ambiente y Desarrollo Sostenible
+     Categoría: Inversión
+     Total: $17,449.01 MMM COP
+     Entidades beneficiadas: 1,037
+     Promedio por entidad: $14.60 M COP
+     Mediana: $11,651,230 COP
+     Rango: $0 - $104,227,066 COP
+
+📊 Fiscalización
+     Categoría: Otros
+     Total: $10,320.79 MMM COP
+     Entidades beneficiadas: 4
+     Promedio por entidad: $8.64 M COP
+     Mediana: $0 COP
+     Rango: $0 - $4,197,708,909 COP
+
+📊 A. Ambiental
+     Categoría: Inversión
+     Total: $10,320.79 MMM COP
+     Entidades beneficiadas: 1
+     Promedio por entidad: $8.64 M COP
+     Mediana: $0 COP
+     Rango: $0 - $10,320,787,611 COP
+
+📊 Sistema de Seguimiento,  Evaluación y Control (SSEC)
+     Categoría: Otros
+     Total: $10,320.79 MMM COP
+     Entidades beneficiadas: 3
+     Promedio por entidad: $8.64 M COP
+     Mediana: $0 COP
+     Rango: $0 - $5,160,393,806 COP
+
+📊 Funcionamiento, operatividad y administración del sistema y evaluación y monitoreo del licenciamiento ambiental a los proyectos de exploración y explotación
+     Categoría: Otros
+     Total: $10,320.79 MMM COP
+     Entidades beneficiadas: 1,062
+     Promedio por entidad: $8.64 M COP
+     Mediana: $392,394 COP
+     Rango: $0 - $1,490,996,863 COP
+
+📊 Comunidades NARP
+     Categoría: Inversión
+     Total: $9,839.15 MMM COP
+     Entidades beneficiadas: 1
+     Promedio por entidad: $8.23 M COP
+     Mediana: $0 COP
+     Rango: $0 - $9,839,150,856 COP
+
+📊 Pueblos y Comunidades Indígenas
+     Categoría: Inversión
+     Total: $8,944.68 MMM COP
+     Entidades beneficiadas: 1
+     Promedio por entidad: $7.49 M COP
+     Mediana: $0 COP
+     Rango: $0 - $8,944,682,597 COP
+
+📊 Asignaciones Directas Anticipadas (5% del SGR) - No Aforados
+     Categoría: Inversión
+     Total: $8,211.18 MMM COP
+     Entidades beneficiadas: 142
+     Promedio por entidad: $6.87 M COP
+     Mediana: $0 COP
+     Rango: $0 - $3,401,610,331 COP
+
+📊 Cormagdalena
+     Categoría: Inversión
+     Total: $5,160.39 MMM COP
+     Entidades beneficiadas: 1
+     Promedio por entidad: $4.32 M COP
+     Mediana: $0 COP
+     Rango: $0 - $5,160,393,806 COP
+
+📊 Pueblo Rrom o Gitano
+     Categoría: Inversión
+     Total: $1,967.83 MMM COP
+     Entidades beneficiadas: 1
+     Promedio por entidad: $1.65 M COP
+     Mediana: $0 COP
+     Rango: $0 - $1,967,830,171 COP
+
+📊 Comunidades NARP - Ambiente y Desarrollo Sostenible
+     Categoría: Inversión
+     Total: $1,513.72 MMM COP
+     Entidades beneficiadas: 1
+     Promedio por entidad: $1.27 M COP
+     Mediana: $0 COP
+     Rango: $0 - $1,513,715,516 COP
+
+📊 Pueblos y Comunidades Indígenas - Ambiente y Desarrollo Sostenible
+     Categoría: Inversión
+     Total: $1,376.11 MMM COP
+     Entidades beneficiadas: 1
+     Promedio por entidad: $1.15 M COP
+     Mediana: $0 COP
+     Rango: $0 - $1,376,105,015 COP
+
+📊 Pueblo Rrom o Gitano - Ambiente y Desarrollo Sostenible
+     Categoría: Inversión
+     Total: $302.74 MMM COP
+     Entidades beneficiadas: 1
+     Promedio por entidad: $0.25 M COP
+     Mediana: $0 COP
+     Rango: $0 - $302,743,103 COP
+
+--------------------------------------------------------------------------------
+3.2 Resumen por Categoría
+--------------------------------------------------------------------------------
+Inversión            - $954,672.85 MMM ( 92.5%) - 19 fondos
+Ahorro               - $ 46,443.54 MMM (  4.5%) -  2 fondos
+Otros                - $ 30,962.36 MMM (  3.0%) -  3 fondos
+
+TOTAL                - $1,032,078.76 MMM COP
+
+================================================================================
+4. CALIDAD DE DATOS
+================================================================================
+
+--------------------------------------------------------------------------------
+4.1 Valores Nulos
+--------------------------------------------------------------------------------
+[OK] No se encontraron valores nulos
+
+--------------------------------------------------------------------------------
+4.2 Duplicados
+--------------------------------------------------------------------------------
+[OK] No se encontraron códigos de entidad duplicados
+
+--------------------------------------------------------------------------------
+4.3 Validación de Totales
+--------------------------------------------------------------------------------
+[OK] Columna 'Total' es consistente con la suma de fondos
+
+================================================================================
+5. ANÁLISIS DE CONCENTRACIÓN
+================================================================================
+Top 10 entidades concentran: $401,830.08 MMM (38.93%)
+Top 20 entidades concentran: $545,456.13 MMM (52.85%)
+Top 50 entidades concentran: $769,113.05 MMM (74.52%)
+
+--------------------------------------------------------------------------------
+5.1 Top 10 Entidades
+--------------------------------------------------------------------------------
+ 1. Asignación para Ciencia, Tecnología e Innovación - Convocatorias                                     $ 82,566.30 MMM ( 8.00%)
+ 2. Asignaciones Paz                                                                                     $ 72,245.51 MMM ( 7.00%)
+ 3. Meta                                                                                                 $ 46,561.80 MMM ( 4.51%)
+ 4. Región Caribe                                                                                        $ 45,051.44 MMM ( 4.37%)
+ 5. Cesar                                                                                                $ 43,938.12 MMM ( 4.26%)
+ 6. Casanare                                                                                             $ 26,369.23 MMM ( 2.55%)
+ 7. Región Pacífico                                                                                      $ 21,876.87 MMM ( 2.12%)
+ 8. Región Centro - Oriente                                                                              $ 21,347.09 MMM ( 2.07%)
+ 9. Región del Llano                                                                                     $ 21,232.14 MMM ( 2.06%)
+10. Asignación para Ciencia, Tecnología e Innovación - Ambiente y Desarrollo Disponible - Convocatorias  $ 20,641.58 MMM ( 2.00%)
+
+--------------------------------------------------------------------------------
+5.2 Bottom 10 Entidades
+--------------------------------------------------------------------------------
+ 1. Min. Industria y Comercio                                                                            $      4,674,396 COP
+ 2. Sopó                                                                                                 $      4,179,975 COP
+ 3. Caldas                                                                                               $      3,389,172 COP
+ 4. Retiro                                                                                               $      2,135,899 COP
+ 5. Malambo                                                                                              $      1,676,230 COP
+ 6. Tenjo                                                                                                $      1,394,768 COP
+ 7. Tuluá                                                                                                $      1,342,519 COP
+ 8. Cota                                                                                                 $      1,064,783 COP
+ 9. Corpoboyacá                                                                                          $        267,198 COP
+10. La Estrella                                                                                          $         74,972 COP
+
+================================================================================
+6. DISTRIBUCIÓN GEOGRÁFICA
+================================================================================
+
+--------------------------------------------------------------------------------
+6.1 Totales por Departamento
+--------------------------------------------------------------------------------
+Código   Departamento              Total (MMM COP)      %
+------------------------------------------------------------
+RE000    Regiones                                                                                             $   140,362.71  13.6%
+SE000    Asignaciones                                                                                         $   113,528.66  11.0%
+50000    Meta                                                                                                 $    74,537.46   7.2%
+20000    Cesar                                                                                                $    73,174.54   7.1%
+01000    Asignaciones Paz                                                                                     $    72,245.51   7.0%
+85000    Casanare                                                                                             $    45,140.98   4.4%
+05000    Antioquia                                                                                            $    41,283.41   4.0%
+23000    Córdoba                                                                                              $    33,336.40   3.2%
+13000    Bolívar                                                                                              $    26,675.43   2.6%
+44000    La Guajira                                                                                           $    25,876.84   2.5%
+68000    Santander                                                                                            $    25,392.01   2.5%
+CI000    Comunidades Étnicas                                                                                  $    23,944.23   2.3%
+47000    Magdalena                                                                                            $    23,220.61   2.2%
+27000    Chocó                                                                                                $    22,983.27   2.2%
+15000    Boyacá                                                                                               $    20,188.05   2.0%
+52000    Nariño                                                                                               $    17,997.21   1.7%
+25000    Cundinamarca                                                                                         $    16,514.74   1.6%
+41000    Huila                                                                                                $    16,500.00   1.6%
+81000    Arauca                                                                                               $    16,470.03   1.6%
+70000    Sucre                                                                                                $    16,104.42   1.6%
+54000    Norte De Santander                                                                                   $    15,539.43   1.5%
+19000    Cauca                                                                                                $    14,863.64   1.4%
+76000    Valle Del Cauca                                                                                      $    13,600.75   1.3%
+73000    Tolima                                                                                               $    13,518.23   1.3%
+08000    Atlántico                                                                                            $    11,806.86   1.1%
+MO000    Sistema de Seguimiento, Evaluación y Control (SSEC)                                                  $    10,320.79   1.0%
+FI000    Fiscalizacion, Yacimientos y Cartografía                                                             $    10,320.79   1.0%
+11001    BOGOTÁ D.C.                                                                                          $     9,589.30   0.9%
+FU000    Funcionamiento SGR                                                                                   $     9,495.12   0.9%
+86000    Putumayo                                                                                             $     9,333.73   0.9%
+17000    Caldas                                                                                               $     8,475.53   0.8%
+18000    Caquetá                                                                                              $     7,864.48   0.8%
+99000    Vichada                                                                                              $     6,972.03   0.7%
+C0000    Corporaciones Autónomas                                                                              $     6,285.48   0.6%
+66000    Risaralda                                                                                            $     6,036.31   0.6%
+BO000    Otros                                                                                                $     5,160.39   0.5%
+94000    Guainía                                                                                              $     4,441.00   0.4%
+63000    Quindío                                                                                              $     4,418.92   0.4%
+97000    Vaupés                                                                                               $     4,379.61   0.4%
+95000    Guaviare                                                                                             $     3,974.49   0.4%
+91000    Amazonas                                                                                             $     3,572.40   0.3%
+90000    Gobernacion Indeterminada                                                                            $     3,427.85   0.3%
+88000    Archipiélago de San Andrés                                                                           $     2,332.60   0.2%
+F0000    Otros por Distribuir                                                                                 $       544.01   0.1%
+90001    Gobernación Indeterminada - Gibraltar                                                                $       328.52   0.0%
+
+--------------------------------------------------------------------------------
+6.2 Número de Entidades por Departamento
+--------------------------------------------------------------------------------
+Antioquia                                                                                            126 entidades
+Boyacá                                                                                               124 entidades
+Cundinamarca                                                                                         117 entidades
+Santander                                                                                             88 entidades
+Nariño                                                                                                65 entidades
+Tolima                                                                                                48 entidades
+Bolívar                                                                                               47 entidades
+Valle Del Cauca                                                                                       43 entidades
+Cauca                                                                                                 43 entidades
+Norte De Santander                                                                                    41 entidades
+Huila                                                                                                 38 entidades
+Chocó                                                                                                 32 entidades
+Córdoba                                                                                               31 entidades
+Magdalena                                                                                             31 entidades
+Meta                                                                                                  30 entidades
+
+================================================================================
+7. ESTADÍSTICAS GENERALES
+================================================================================
+Total distribuido: $1,032,078.76 MMM COP
+Número de entidades: 1,195
+Promedio por entidad: $863.66 M COP
+Mediana: $111,479,066 COP
+Desviación estándar: $4,483.04 M COP
+
+================================================================================
+8. PROBLEMAS IDENTIFICADOS Y RECOMENDACIONES
+================================================================================
+[OK] No se identificaron problemas criticos en los datos
+
+--------------------------------------------------------------------------------
+8.1 Recomendaciones para el Dashboard
+--------------------------------------------------------------------------------
+1. Usar escala logarítmica en mapas municipales (gran variación de valores)
+2. Crear filtros por categoría de fondo (Inversión, Ahorro, Otros, No Aforados)
+3. Implementar tooltips detallados en mapas con desglose de fondos principales
+4. Generar mapas departamentales individuales para visualización de municipios
+5. Incluir análisis de recursos per cápita (requiere integrar datos poblacionales)
+6. Crear visualización de flujo (Sankey) entre categorías, fondos y entidades
+7. Implementar comparador de entidades similar (benchmarking)
+8. Generar indicador de diversificación de fondos por entidad
+
+================================================================================
+9. ANÁLISIS HOJA 'IAC DIRECTAS'
+================================================================================
+
+================================================================================
+1. ESTRUCTURA BÁSICA - IAC Directas
+================================================================================
+Dimensiones: 1,195 filas × 10 columnas
+Memoria utilizada: 0.57 MB
+
+--------------------------------------------------------------------------------
+1.1 Columnas y Tipos de Datos
+--------------------------------------------------------------------------------
+  • Cod. Depto
+      - Tipo: object
+      - No nulos: 1,195 (100.0%)
+  • Departamento
+      - Tipo: object
+      - No nulos: 1,195 (100.0%)
+  • Cod. Entidad
+      - Tipo: object
+      - No nulos: 1,195 (100.0%)
+  • Entidad
+      - Tipo: object
+      - No nulos: 1,195 (100.0%)
+  • Asignaciones Directas Hidrocarburos (20% del SGR) corrientes
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Asignaciones Directas Anticipadas Hidrocarburos (5% del SGR) corrientes
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Asignaciones Directas Minería_x000D_
+(20% del SGR) corrientes
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Asignaciones Directas Anticipadas_x000D_
+Minería_x000D_
+(5% del SGR) corrientes
+      - Tipo: float64
+      - No nulos: 1,195 (100.0%)
+  • Asignaciones Directas Hidrocarburos_x000D_
+(20% del SGR) corrientes OXR - Sin Situación de Fondos
+      - Tipo: int64
+      - No nulos: 1,195 (100.0%)
+  • Descuentos por sanciones pendientes por distribuir 
+      - Tipo: int64
+      - No nulos: 1,195 (100.0%)
+
+--------------------------------------------------------------------------------
+1.2 Primeras 5 filas (muestra)
+--------------------------------------------------------------------------------
+  Cod. Depto  ... Descuentos por sanciones pendientes por distribuir 
+0      01000  ...                                                  0 
+1      05000  ...                                                  0 
+2      05000  ...                                                  0 
+3      05000  ...                                                  0 
+4      05000  ...                                                  0 
+
+[5 rows x 10 columns]

@@ -1,0 +1,15 @@
+# Requisitos para Dashboard SGR-IAC
+# Instalación: pip install -r requirements.txt
+
+# Análisis de datos
+pandas>=2.0.0
+numpy>=1.24.0
+openpyxl>=3.1.0
+
+# Visualización
+plotly>=5.18.0
+dash>=2.14.0
+dash-bootstrap-components>=1.5.0
+
+# Procesamiento geográfico
+scipy>=1.11.0
